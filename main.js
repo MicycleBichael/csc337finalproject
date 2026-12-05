@@ -57,6 +57,166 @@ app.post('/getLoggedUser', express.json(), async (req, res) => {
     }
 })
 
+app.post('/logout', express.json(), (req, res) => {
+    let token = req.body.token;
+    if (token && sessions.has(token)){
+        sessions.delete(token);
+        res.send("success");
+    } else {
+        res.send("failed");
+    }
+});
+
+app.post('/getCart', express.json(), async (req, res) => {
+    if (req.body.token && sessions.has(req.body.token)){
+        let session = sessions.get(req.body.token);
+        let username = session.username;
+
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+
+        let db = client.db('glopsite');
+        let coll = db.collection('carts');
+
+        let cart = await coll.find({
+            username: username
+        }).toArray();
+
+        await client.close();
+
+        res.send(cart);
+    } else {
+        res.status(401).send("failed");
+    }
+});
+
+app.post('/removeFromCart', express.json(), async (req, res) => {
+    if (req.body.token && sessions.has(req.body.token)){
+        let session = sessions.get(req.body.token);
+        let username = session.username;
+        let bookId = req.body.bookId;
+
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+
+        let db = client.db('glopsite');
+        let coll = db.collection('carts');
+
+        await coll.deleteOne({
+            username: username, 
+            bookId: bookId
+        });
+
+        await client.close();
+
+        res.send("success");
+    } else {
+        res.status(401).send("failed");
+    }
+});
+
+app.post('/updateCartQuantity', express.json(), async (req, res) => {
+    if (req.body.token && sessions.has(req.body.token)){
+        let session = sessions.get(req.body.token);
+        let username = session.username;
+        let bookId = req.body.bookId;
+        let quantity = req.body.quantity;
+
+        if (typeof quantity != "number" || quantity < 1 ||
+            quantity % 1 != 0){
+            res.status(400).send("failed");
+            return;
+        }
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+
+        let db = client.db('glopsite');
+        let coll = db.collection('carts');
+
+        await coll.updateOne({
+            username: username,
+            bookId: bookId
+        }, {
+            $set: {quantity: quantity}
+        });
+
+        await client.close();
+
+        res.send("success");
+    } else {
+        res.status(401).send("failed");
+    }
+});
+
+app.post('/addToCart', express.json(), async (req, res) => {
+    if (req.body.token && sessions.has(req.body.token)) {
+        let session = sessions.get(req.body.token);
+        let username = session.username;
+        let bookId = req.body.bookId;
+
+        if (typeof bookId != "number" &&
+            typeof bookId != "string") {
+            res.status(400).send("failed");
+            return;
+        }
+
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+
+        let db = client.db('glopsite');
+        let coll = db.collection('carts');
+
+        let result = await coll.findOne({
+            username: username,
+            bookId: bookId
+        });
+
+        if (result == null) {
+            await coll.insertOne({
+                username: username,
+                bookId: bookId,
+                quantity: 1
+            });
+        } else {
+            await coll.updateOne({
+                username: username,
+                bookId: bookId
+            }, {
+                $set: {quantity: result.quantity + 1}
+            });
+        }
+
+        await client.close();
+
+        res.send("success");
+    } else {
+        res.status(401).send("failed");
+    }
+});
+
+app.post('/getOrders', express.json(), async (req, res) => {
+    if (req.body.token && sessions.has(req.body.token)) {
+        let session = sessions.get(req.body.token);
+        let username = session.username;
+
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+
+        let db = client.db('glopsite');
+        let coll = db.collection('orders');
+
+        let orders = await coll.find({
+            username: username
+        }).toArray();
+
+        await client.close();
+
+        res.send(orders);
+    } else {
+        res.status(401).send("failed");
+    }
+});
+
 app.listen(8080, () => {
     console.log("Site loaded.");
 })
