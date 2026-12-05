@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                background-color:bisque
+            }
+            .pageLinks {
+                background-color: darkslateblue;
+                width:250px;
+                font-size:50px;
+                /* padding:40px; */
+                text-align:center;
+                color: white;
+                border: 10px solid black;
+                border-radius: 20px;
+                margin-left: 150px;
+                display: inline-block;
+            
+
+            }
+            .pageLinks:hover {
+                background-color: white;
+                color: black;
+            }
+            h2 {
+                background-color: white;
+                width:250px;
+                font-size:25px;
+                text-align:left;
+                border: 5px solid black;
+                border-radius: 5px;
+                margin-left: 150px;
+                padding-left:20px;
+            }
+            p {
+                background-color: white;
+                width:250px;
+                font-size:30px;
+                border: 5px solid black;
+                float:right;
+                margin-top: 70px;
+                margin-right: 400px;
+                padding:40px;
+            }
+            .staffPhoto {
+                margin-left:200px;
+                border: 5px solid black;
+
+            }
+            .currentPage{
+                background-color: darkslateblue;
+                width:250px;
+                font-size:50px;
+                /* padding:40px; */
+                text-align:center;
+                color: white;
+                border: 10px solid white;               
+                border-radius: 20px;
+                margin-left: 150px;
+                display: inline-block;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class = "currentPage">About Us</h1>
+        <h1 class = "pageLinks" id = "store">Store</h1>
+        <h1 class = "pageLinks" id = "cart">Cart</h1>
+        <h1 class = "pageLinks" id = "contact">Contact</h1>
+
+        <br><br><br><br>
+
+        
+
+        <h2>What is this?</h2>
+
+        <img class = staffPhoto src= "hand-drawn-stick-figure-happy-family-vector-illustration.webp">
+        <p>
+            Welcome to our BookStore! We're an INDEPENDENT FAMILY ran businesses that shares the same passion and love for storytelling just the same as all of you
+            PLEASE SUPPORT US!
+        </p>
+
+        <br><br><br><br><br><br><br><br>
+
+        <h2>Who Are We?</h2>
+
+
+
+          <script>
+            store = document.getElementById('store');
+            cart = document.getElementById('cart');
+            contact = document.getElementById('contact');
+
+
+            store.addEventListener('click', function(e){
+                window.location.href = '/store_clicked'
+            })   
+
+            cart.addEventListener('click', function(e){
+                window.location.href = '/cart_clicked'
+            })   
+
+            contact.addEventListener('click', function(e){
+                window.location.href = '/contact_clicked'
+
+            })   
+          
+
+        </script>
+    </body>
+  
+</html>
