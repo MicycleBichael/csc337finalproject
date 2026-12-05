@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link   rel="stylesheet"
+                href="style.css"
+                type="text/css">
+        <script src="source.js"></script>
+    </head>
+    <body onload="onLoadLogin()">
+        <h1>Login</h1>
+        <div id="loginFail" style="display: none">
+            <span class="error">YOU DONE SCHMUCKED IT GOOD</span>
+        </div>
+        <form method="POST">
+            Username: <input type="text" name="username" placeholder="Quandale Dingle" id="username"><br>
+            Password: <input type="text" name="password" id="password"><br>
+            <input type="button" value="Login" onclick="loginSubmit()">
+        </form>
+    </body>
+</html>
