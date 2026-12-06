@@ -5,5 +5,55 @@
             "password": "theonewhoknocks",
             "role": "admin"
         }
+    ],
+    "books": [
+        {
+            "title": "Mistborn: The Final Empire",
+            "author": "Brandon Sanderson",
+            "genre": "Fantasy",
+            "cover": "https://upload.wikimedia.org/wikipedia/en/4/44/Mistborn-cover.jpg"
+        },
+        {
+            "title": "The Martian",
+            "author": "Andy Weir",
+            "genre": "Science Fiction",
+            "cover": "https://upload.wikimedia.org/wikipedia/commons/7/71/The_Martian_(Weir_novel).jpg"
+        },
+        {
+            "title": "The Color Purple",
+            "author": "Alice Walker",
+            "genre": "Historical Fiction",
+            "cover": "https://upload.wikimedia.org/wikipedia/en/6/60/ColorPurple.jpg"
+        },
+        {
+            "title": "DisneyWar",
+            "author": "James B. Stewart",
+            "genre": "Nonfiction",
+            "cover": "https://upload.wikimedia.org/wikipedia/en/f/f5/Disneywar.jpg"
+        },
+        {
+            "title": "The Colour of Magic",
+            "author": "Terry Pratchett",
+            "genre": "Fantasy",
+            "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/The_Colour_of_Magic_(cover_art).jpg"
+        },
+        {
+            "title": "The Blade Itself",
+            "author": "Joe Abercrombie",
+            "genre": "Fantasy",
+            "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747782133i/944073.jpg"
+        },
+        {
+            "title": "Storm Front",
+            "author": "Jim Butcher",
+            "genre": "Fantasy",
+            "cover": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dhmpF7FUL._SY522_.jpg"
+        },
+        {
+            "title": "The Lightning Thief",
+            "author": "Rick Riordan",
+            "genre": "Fantasy",
+            "cover": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Lightning_Thief_cover.jpg"
+        }
     ]
 }

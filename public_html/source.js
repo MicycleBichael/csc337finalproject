@@ -1,7 +1,6 @@
-async function onLoadLogin() {
-    onLoad();
-}
-
+/*
+    This file contains JavaScript logic used clientside by pages.
+*/
 async function loginSubmit() {
     let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
@@ -21,6 +20,25 @@ async function loginSubmit() {
         window.localStorage.setItem('glopsiteToken', text);
         window.location.href = '/home';
     }
+}
+
+async function search() {
+    let search = document.getElementById("searchBar").value;
+    let redirect = `search?`;
+    let paramList = [];
+    if(search.length > 0) {
+        paramList.push(`s=${search}`);
+    }
+    if(paramList.length > 0) {
+        redirect += paramList.join("&");
+        window.location.href = redirect;
+    }
+}
+
+// Page load functions
+// This function contains logic common to loading all pages.
+async function onLoad() {
+
 }
 
 async function onLoadHome() {
@@ -43,6 +61,48 @@ async function onLoadHome() {
     }
 }
 
-async function onLoad() {
+async function onLoadLogin() {
+    onLoad();
+}
 
+async function onLoadSearch() {
+    onLoad();
+    let params = new URLSearchParams(document.location.search);
+    let searchBar = document.getElementById('searchBar');
+    searchBar.addEventListener("keypress", (event) => {
+        if(event.key == "Enter") {
+            search();
+        }
+    });
+    let keys = params.keys();
+    let s = params.get("s");
+    if(s != null) {
+        searchBar.value = s;
+    }
+    let searchObj = {};
+    params.forEach((value, key) => {
+        searchObj[key] = value;
+    });
+    console.log(searchObj);
+    let res = await fetch('getBooks', {
+        'method': 'POST',
+        'body': JSON.stringify(searchObj),
+        'headers': {'Content-Type': 'application/json'}
+    });
+    let resJSON = await res.json();
+    if(resJSON != null) {
+        let resultsDiv = document.getElementById('resultsDiv');
+        for(let i = 0; i < resJSON.books.length; i++) {
+            let currBookObj = resJSON.books[i];
+            let newBook = document.createElement('div');
+            newBook.setAttribute("class", "bookTile");
+            newBook.innerHTML += `
+                <img src="${currBookObj.cover}" alt="Cover Image"><br>
+                <span class="bookTitle">${currBookObj.title}</span><br>
+                <span class="bookAuthor">${currBookObj.author}</span><br>
+                <span class="bookGenre">${currBookObj.genre}</span>
+            `;
+            resultsDiv.appendChild(newBook);
+        }
+    }
 }

@@ -1,3 +1,28 @@
 body {
     font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+div#resultsDiv {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    margin: 2rem;
+}
+
+div.bookTile {
+    width: 100%;
+}
+
+div.bookTile img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+}
+
+span.bookTitle {
+    font-weight: bold;
+}
+
+span.bookGenre {
+    color: gray;
 }

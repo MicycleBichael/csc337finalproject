@@ -43,51 +43,8 @@ app.get('/login', (req, res) => res.sendFile(path.join(public_html, 'login.html'
 app.get('/source.js', (req, res) => res.sendFile(path.join(public_html, 'source.js')))
 app.get('/style.css', (req, res) => res.sendFile(path.join(public_html, 'style.css')))
 app.get('/favicon.ico', (req, res) => res.sendFile(path.join(public_html, 'favicon.ico')))
-
-// Get Requests - Data
-app.get('/getBooks', async (req, res) => {
-    let client = new MongoClient('mongodb://localhost:27017');
-    await client.connect();
-    let db = client.db('glopsite');
-    let coll = db.collection('books');
-    let books = await coll.find({}).toArray();
-    await client.close();
-    res.send(books);
-});
-
-app.get('/searchBooks', async (req, res) => {
-    let title = req.query.title;
-    let author = req.query.author;
-    let genre = req.query.genre;
-    let filter = {};
-    if (title != undefined && typeof title != "string") {
-        res.status(400).send("failed");
-        return;
-    }
-    if(author != undefined && typeof author != "string") {
-        res.status(400).send("failed");
-        return;
-    }
-    if (genre != undefined && typeof genre != "string") {
-        res.status(400).send("failed");
-        return;
-    }
-    if (title) {
-        filter.title = title;
-    }
-    if (author) {
-        filter.author = author;
-    }
-    if (genre) {
-        filter.genre = genre;
-    }
-    let client = new MongoClient('mongodb://localhost:27017');
-    await client.connect();
-    let db = client.db('glopsite');
-    let coll = db.collection('books');
-    let books = await coll.find(filter).toArray();
-    await client.close();
-    res.send(books);
+app.get('/images/:fileName', (req, res) => {
+    res.sendFile(path.join(public_html, `images/${req.params.fileName}`));
 });
 
 // Post Requests
@@ -102,7 +59,6 @@ app.post('/getLoggedUser', express.json(), async (req, res) => {
         res.send({});
     }
 })
-
 app.post('/logout', express.json(), (req, res) => {
     if (!req.body) {
         res.status(400).send("failed");
@@ -116,7 +72,34 @@ app.post('/logout', express.json(), (req, res) => {
         res.send("failed");
     }
 });
-
+app.post('/getBooks', express.json(), async (req, res) => {
+    let searchQuery = req.body.s;
+    let filter = {};
+    if(searchQuery != undefined) {
+        filter['$or'] = [
+            {'title': searchQuery},
+            {'author': searchQuery}
+        ];
+        if(req.body.genre != 'undefined') {
+            for(let i = 0; i < filter['$or'].length; i++) {
+                filter['$or'].genre = req.body.genre;
+            }
+        }
+    }
+    let page = 0;
+    let resultCount = 10;
+    if(req.body.page != undefined) {
+        page = parseInt(req.body.page);
+    }
+    let client = new MongoClient('mongodb://localhost:27017');
+    await client.connect();
+    let db = client.db('glopsite');
+    let coll = db.collection('books');
+    // Skipping for pageination. If we have that many books
+    let books = await coll.find(filter).skip(page*resultCount).limit(resultCount).toArray();
+    await client.close();
+    res.send({'books': books});
+});
 app.post('/getCart', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)){
         let session = sessions.get(req.body.token);
@@ -134,7 +117,6 @@ app.post('/getCart', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
-
 app.post('/removeFromCart', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)){
         let session = sessions.get(req.body.token);
@@ -154,7 +136,6 @@ app.post('/removeFromCart', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
-
 app.post('/updateCartQuantity', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)){
         let session = sessions.get(req.body.token);
@@ -182,7 +163,6 @@ app.post('/updateCartQuantity', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
-
 app.post('/addToCart', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)) {
         let session = sessions.get(req.body.token);
@@ -221,7 +201,6 @@ app.post('/addToCart', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
-
 app.post('/getOrders', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)) {
         let session = sessions.get(req.body.token);
@@ -239,7 +218,6 @@ app.post('/getOrders', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
-
 app.post('/checkout', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)) {
         let session = sessions.get(req.body.token);

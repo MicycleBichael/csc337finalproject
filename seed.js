@@ -13,10 +13,10 @@ async function main() {
         await client.connect();
         let db = client.db('glopsite');
         let users = db.collection('users');
+        let books = db.collection('books');
         let seedFile = JSON.parse(fs.readFileSync(path.join(__dirname, 'seedData.json'), {'encoding': 'utf8'}));
 
-        console.log(`Loading ${seedFile['users'].length} seed users...`);
-
+        console.log(`Preloading ${seedFile['users'].length} seed users...`);
         for(let i = 0; i < seedFile['users'].length; i++) {
             let currUser = seedFile['users'][i];
             let extant = await users.findOne({username: currUser['username']});
@@ -29,8 +29,24 @@ async function main() {
                 console.log(`User ${currUser['username']} already exists!`);
             }
         }
-
         console.log("Seed users loaded.");
+
+        console.log(`Preloading ${seedFile['books'].length} seed books...`); 
+        for(let i = 0; i < seedFile['books'].length; i++) {
+            let currBook = seedFile['books'][i];
+            let extant = await books.findOne({title: currBook['title'], author: currBook['author']});
+            if(extant == null) {
+                await books.insertOne({
+                    'title': currBook['title'],
+                    'author': currBook['author'],
+                    'genre': currBook['genre'],
+                    'cover': currBook['cover']
+                });
+            } else {
+                console.log(`Book \"${currBook['title']}\" by ${currBook['author']} already exists!`);
+            }
+        }
+        console.log("Seed books loaded.");
     } catch (e) {
         console.error(e);
     } finally {
