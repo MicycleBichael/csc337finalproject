@@ -34,6 +34,10 @@ async function search() {
         window.location.href = redirect;
     }
 }
+// UNFINISHED
+async function addBookToCart(id) {
+    console.log(id);
+}
 
 // Page load functions
 // This function contains logic common to loading all pages.
@@ -96,6 +100,7 @@ async function onLoadSearch() {
             let currBookObj = resJSON.books[i];
             let newBook = document.createElement('div');
             newBook.setAttribute("class", "bookTile");
+            newBook.setAttribute("onclick", `addBookToCart("${currBookObj._id}")`);
             newBook.innerHTML += `
                 <img src="${currBookObj.cover}" alt="Cover Image"><br>
                 <span class="bookTitle">${currBookObj.title}</span><br>

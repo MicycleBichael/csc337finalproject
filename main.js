@@ -87,7 +87,7 @@ app.post('/getBooks', express.json(), async (req, res) => {
         }
     }
     let page = 0;
-    let resultCount = 10;
+    let resultCount = 15;
     if(req.body.page != undefined) {
         page = parseInt(req.body.page);
     }
