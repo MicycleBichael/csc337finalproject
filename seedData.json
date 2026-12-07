@@ -4,56 +4,68 @@
             "username": "heisenberg",
             "password": "theonewhoknocks",
             "role": "admin"
-        }
+        },
+        {
+            "username": "xaviar",
+            "password": "riviere09",
+            "role": "customer"
     ],
     "books": [
         {
             "title": "Mistborn: The Final Empire",
             "author": "Brandon Sanderson",
             "genre": "Fantasy",
-            "cover": "https://upload.wikimedia.org/wikipedia/en/4/44/Mistborn-cover.jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/en/4/44/Mistborn-cover.jpg",
+            "price": 14.99
         },
         {
             "title": "The Martian",
             "author": "Andy Weir",
             "genre": "Science Fiction",
-            "cover": "https://upload.wikimedia.org/wikipedia/commons/7/71/The_Martian_(Weir_novel).jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/commons/7/71/The_Martian_(Weir_novel).jpg",
+            "price": 12.99
         },
         {
             "title": "The Color Purple",
             "author": "Alice Walker",
             "genre": "Historical Fiction",
-            "cover": "https://upload.wikimedia.org/wikipedia/en/6/60/ColorPurple.jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/en/6/60/ColorPurple.jpg",
+            "price": 10.99
         },
         {
             "title": "DisneyWar",
             "author": "James B. Stewart",
             "genre": "Nonfiction",
-            "cover": "https://upload.wikimedia.org/wikipedia/en/f/f5/Disneywar.jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/en/f/f5/Disneywar.jpg",
+            "price": 16.99
         },
         {
             "title": "The Colour of Magic",
             "author": "Terry Pratchett",
             "genre": "Fantasy",
-            "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/The_Colour_of_Magic_(cover_art).jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/en/4/4d/The_Colour_of_Magic_(cover_art).jpg",
+            "price": 11.99
         },
         {
             "title": "The Blade Itself",
             "author": "Joe Abercrombie",
             "genre": "Fantasy",
-            "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747782133i/944073.jpg"
+            "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747782133i/944073.jpg",
+            "price": 14.99
         },
         {
             "title": "Storm Front",
             "author": "Jim Butcher",
             "genre": "Fantasy",
-            "cover": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dhmpF7FUL._SY522_.jpg"
+            "cover": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dhmpF7FUL._SY522_.jpg",
+            "price": 9.99
         },
         {
             "title": "The Lightning Thief",
             "author": "Rick Riordan",
             "genre": "Fantasy",
-            "cover": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Lightning_Thief_cover.jpg"
+            "cover": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Lightning_Thief_cover.jpg",
+            "price": 8.99
         }
     ]
 }
