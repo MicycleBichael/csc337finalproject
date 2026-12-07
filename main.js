@@ -114,8 +114,24 @@ app.post('/getCart', express.json(), async (req, res) => {
         let cart = await coll.find({
             username: username
         }).toArray();
+        let books = db.colleciton('books');
+        for (let i = 0; i < cart.length; i++) {
+            if (typeof cart[i].bookId == "string" &&
+                ObjectId.isValid(cart[i].bookId)) {
+                let book = await books.findOne({
+                    _id: new ObjectId(cart[i].bookId)
+                });
+                if (book != null) {
+                    cart[i].title = book.title;
+                    cart[i].author = book.author;
+                    cart[i].price = book.price;
+                    cart[i].cover = book.cover;
+                }
+            }
+        }
         await client.close();
         res.send(cart);
+        
     } else {
         res.status(401).send("failed");
     }
