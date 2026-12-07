@@ -114,7 +114,7 @@ app.post('/getCart', express.json(), async (req, res) => {
         let cart = await coll.find({
             username: username
         }).toArray();
-        let books = db.colleciton('books');
+        let books = db.collection('books');
         for (let i = 0; i < cart.length; i++) {
             if (typeof cart[i].bookId == "string" &&
                 ObjectId.isValid(cart[i].bookId)) {
