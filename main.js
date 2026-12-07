@@ -159,6 +159,11 @@ app.post('/updateCartQuantity', express.json(), async (req, res) => {
         let username = session.username;
         let bookId = req.body.bookId;
         let quantity = req.body.quantity;
+        if (typeof bookId != "string" ||
+            !ObjectId.isValid(bookId)) {
+            res.status(400).send("failed");
+            return;
+        }
         if (typeof quantity != "number" || quantity < 1 ||
             quantity % 1 != 0){
             res.status(400).send("failed");
@@ -168,13 +173,17 @@ app.post('/updateCartQuantity', express.json(), async (req, res) => {
         await client.connect();
         let db = client.db('glopsite');
         let coll = db.collection('carts');
-        await coll.updateOne({
+        let result = await coll.updateOne({
             username: username,
             bookId: bookId
         }, {
             $set: {quantity: quantity}
         });
         await client.close();
+        if (result.matchedCount == 0) {
+            res.status(404).send("failed");
+            return;
+        }
         res.send("success");
     } else {
         res.status(401).send("failed");
