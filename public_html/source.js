@@ -177,7 +177,7 @@ async function onLoadCart() {
             "Title: " + book.title + "\n" +
             "Author: " + book.author + "\n" + 
             "Price: $" + book.price + "\n" +
-            "Quantity: " + book.qunatity + "\n";
+            "Quantity: " + book.qauntity + "\n";
         cartItems.appendChild(newBook);
     }
 }
