@@ -83,10 +83,11 @@ app.post('/getBooks', express.json(), async (req, res) => {
             {'title': searchQuery},
             {'author': searchQuery}
         ];
-        if(req.body.genre != undefined) {
-            filter.genre = req.body.genre;
-            }
-        }
+    }
+    if(req.body.genre != undefined) {
+        filter.genre = req.body.genre;
+    }
+        
     let page = 0;
     let resultCount = 15;
     if(req.body.page != undefined) {
