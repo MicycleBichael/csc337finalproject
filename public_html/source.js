@@ -203,6 +203,23 @@ async function onLoadCart() {
     document.getElementById('cartTotal').textContent = 
         "Total: $" + total.toFixed(2);
 }
+async function onLoadOrders() {
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/getOrders', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status != 200) {
+        alert("Failed to load orders.");
+        return;
+    }
+    let orders = await res.json();
+    console.log(orders);
+}
+    
 async function removeFromCart(bookId) {
     let token = localStorage.getItem('glopsiteToken');
     let res = await fetch('/removeFromCart', {
