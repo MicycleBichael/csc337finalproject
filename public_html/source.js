@@ -75,6 +75,7 @@ async function onLoadHome() {
     if(json.username) {
         let nameTest = document.getElementById('nameTest');
         nameTest.innerText = json['username'];
+        document.getElementById('logoutButton').style.display = "inline";
     }
     if (json.role == "admin") {
         document.getElementById('adminTab').style.display = "inline";
