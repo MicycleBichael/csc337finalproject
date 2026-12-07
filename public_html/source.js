@@ -151,6 +151,7 @@ async function onLoadAdmin(){
         newOrder.setAttribute("class", "orderTile");
         newOrder.style.whiteSpace = "pre-line";
         newOrder.textContent = 
+            "Username: " + order.username + "\n" +
             "Recipient: " + order.recipient + "\n" +
             "Address: " + order.address + "\n" +
             "Date Ordered: " + order.dateOrdered + "\n";
