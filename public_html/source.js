@@ -218,6 +218,36 @@ async function onLoadOrders() {
     }
     let orders = await res.json();
     console.log(orders);
+    let orderHistory = document.getElementById('orderHistory');
+    orderHistory.innerHTML = "";
+    if (orders.length == 0) {
+        orderHistory.textContent = "You have no previous orders.";
+    }
+    for (let i = 0; i < orders.length; i++) {
+        let order = orders[i];
+        let newOrder = document.createElement('div');
+        newOrder.setAttribute("class", "orderTile");
+        newOrder.style.whiteSpace = "pre-line";
+        newOrder.textContent = 
+            "Recipient: " + order.recipient + "\n" +
+            "Address: " + order.address + "\n" +
+            "Date Ordered: " + order.dateOrdered + "\n";
+        if (order.dateReceived == null) {
+            newOrder.textContent += "Date Received: Pending\n";
+        } else {
+            newOrder.textContent +=
+                "Date Received: " + order.dateReceived + "\n";
+        }
+        for (let j = 0; j < order.items.length; j++) {
+            let boook = order.items[j];
+            newOrder.textContent += 
+                "Title: " + book.title + "\n" + 
+                "Author: " + book.author + "\n" + 
+                "Quantity: " + book.quantity + "\n";
+        }
+        newOrder.textContent += "Total: $" + order.total + "\n";
+        orderHistory.appendChild(newOrder);
+    }
 }
     
 async function removeFromCart(bookId) {
