@@ -163,6 +163,23 @@ async function onLoadCart() {
     }
     let cart = await res.json();
     console.log(cart);
+    let cartItems = document.getElementById('cartItems');
+    cartItems.innerHTML = "";
+    if (cart.length == 0) {
+        cartItems.textContent = "Your cart is empty.";
+    }
+    for (let i = 0; i < cart.length; i++) {
+        let book = cart[i];
+        let newBook = document.createElement('div');
+        newBook.setAttribute("class", "cartTile");
+        newBook.style.whiteSpace = "pre-line";
+        newBook.textContent = 
+            "Title: " + book.title + "\n" +
+            "Author: " + book.author + "\n" + 
+            "Price: $" + book.price + "\n" +
+            "Quantity: " + book.qunatity + "\n";
+        cartItems.appendChild(newBook);
+    }
 }
 async function onLoadAdmin(){
     let token = localStorage.getItem('glopsiteToken');
