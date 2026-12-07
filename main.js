@@ -26,7 +26,8 @@ async function checkUser(username, password) {
         crypto.getRandomValues(bytes);
         let token = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
         let creationTime = new Date();
-        let session = {'username': username, 'time': creationTime.getTime()};
+        let session = {'username': username, 'time': creationTime.getTime(), 
+                      'role':result.role};
         sessions.set(token, session);
         return token;
     }
@@ -250,7 +251,7 @@ app.post('/checkout', express.json(), async (req, res) => {
         let items = [];
         
         for ( let i = 0; i < cart.length; i++) {
-            if (!ObjectId.isVlaid(cart[i].bookId)){
+            if (!ObjectId.isValid(cart[i].bookId)){
                 await client.close();
                 res.status(400).send("failed");
                 return;
