@@ -180,10 +180,61 @@ async function onLoadCart() {
             "Author: " + book.author + "\n" + 
             "Price: $" + book.price + "\n" +
             "Quantity: " + book.quantity + "\n";
+        let increase = document.createElement('button');
+        increase.innerText = "+";
+        increase.setAttribute("onclick",
+                              `updateCartQuantity("${book.bookId}", ${book.quanitity + 1})`);
+        newBook.appendChild(increase);
+        let decrease = document.createElement('button');
+        decrease.innerText = "-";
+        decrease.setAttribute("onclick",
+                              `updateCartQuantity("${book.bookId}", ${book.quantity - 1})`);
+        newBook.appendChild(decrease);
+        if (book.quantity == 1) {
+            decrease.disabled = true;
+        }
+        let button = document.createElement('button');
+        button.innerText = "Remove";
+        button.setAttribute("onclick",
+                            `removeFromCart("${book.bookId}")`);
+        newBook.appendChild(button)
         cartItems.appendChild(newBook);
     }
     document.getElementById('cartTotal').textContent = 
         "Total: $" + total.toFixed(2);
+}
+async function removeFromCart(bookId) {
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/removeFromCart', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token,
+            bookId: bookId
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status == 200) {
+        onLoadCart();
+    } else {
+        alert("Failed to remove book.");
+    }
+}
+async function updateCartQuantity(bookId, quantity) {
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/updateCartQuantity', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token,
+            bookId: bookId,
+            quantity: quantity
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status == 200) {
+        onLoadCart();
+    } else {
+        alert("Failed to update quantity.");
+    }
 }
 async function onLoadAdmin(){
     let token = localStorage.getItem('glopsiteToken');
