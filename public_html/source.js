@@ -168,8 +168,10 @@ async function onLoadCart() {
     if (cart.length == 0) {
         cartItems.textContent = "Your cart is empty.";
     }
+    let total = 0;
     for (let i = 0; i < cart.length; i++) {
         let book = cart[i];
+        total += book.price * book.quantity;
         let newBook = document.createElement('div');
         newBook.setAttribute("class", "cartTile");
         newBook.style.whiteSpace = "pre-line";
@@ -180,6 +182,8 @@ async function onLoadCart() {
             "Quantity: " + book.quantity + "\n";
         cartItems.appendChild(newBook);
     }
+    document.getElementById('cartTotal').textContent = 
+        "Total: $" + total.toFixed(2);
 }
 async function onLoadAdmin(){
     let token = localStorage.getItem('glopsiteToken');
