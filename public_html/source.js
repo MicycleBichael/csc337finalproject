@@ -305,8 +305,9 @@ async function checkout() {
     if (res.status == 200){
         alert("Order placed successfully.");
         onLoadCart();
+        onLoadOrders();
     } else {
-        alert("Failed to placed order.");
+        alert("Failed to place order.");
     }
 }
     
