@@ -87,7 +87,6 @@ app.post('/getBooks', express.json(), async (req, res) => {
             filter.genre = req.body.genre;
             }
         }
-    }
     let page = 0;
     let resultCount = 15;
     if(req.body.page != undefined) {
