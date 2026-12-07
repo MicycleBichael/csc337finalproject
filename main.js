@@ -219,6 +219,57 @@ app.post('/getOrders', express.json(), async (req, res) => {
         res.status(401).send("failed");
     }
 });
+app.post('/getAllOrders', express.json(), async (req, res) => {
+    if (req.body && req.body.token && sessions.has(req.body.token)){
+        let session = sessions.get(req.body.token);
+        if(session.role != "admin"){
+            res.status(403).send("failed");
+            return;
+        }
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+        let db = client.db('glopsite');
+        let coll = db.collection('orders');
+        let orders = await coll.find({}).toArray();
+        await client.close();
+        res.send(orders);
+    } else {
+        res.status(401).send("failed");
+    }
+});
+app.post('/markOrderReceived', express.json(), async (req, res) => {
+    if (req.body && req.body.token && sessions.has(req.body.token)){
+        let session = sessions.get(req.body.token);
+        if(session.role != "admin") {
+            res.status(403).send("failed");
+            return;
+        }
+        let orderId = req.body.orderId;
+        if(typeof orderId != "string" ||
+           !ObjectId.isValid(orderId)){
+            res.status(400).send("failed");
+            return;
+        }
+        let client = new MongoClient('mongodb://localhost:27017');
+        await client.connect();
+        let db = client.db('glopsite');
+        let coll = db.collection('orders');
+        let result = await coll.updateOne({
+            _id: new ObjectId(orderId),
+            dateReceived: null
+        }, {
+            $set: {dateReceived: new Date()}
+        });
+        await client.close();
+        if (result.modifiedCount == 0){
+            res.status(400).send("failed");
+        } else { 
+            res.send("success");
+        }
+    } else {
+        res.status(401).send("failed");
+    }
+});
 app.post('/checkout', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)) {
         let session = sessions.get(req.body.token);
