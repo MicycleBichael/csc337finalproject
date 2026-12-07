@@ -168,8 +168,8 @@ app.post('/addToCart', express.json(), async (req, res) => {
         let session = sessions.get(req.body.token);
         let username = session.username;
         let bookId = req.body.bookId;
-        if (typeof bookId != "number" &&
-            typeof bookId != "string") {
+        if (typeof bookId != "string"" ||
+            !ObjectId.isValid(bookId)){
             res.status(400).send("failed");
             return;
         }
@@ -250,6 +250,11 @@ app.post('/checkout', express.json(), async (req, res) => {
         let items = [];
         
         for ( let i = 0; i < cart.length; i++) {
+            if (!ObjectId.isVlaid(cart[i].bookId)){
+                await client.close();
+                res.status(400).send("failed");
+                return;
+            }
             let book = await books.findOne({
                _id: new ObjectId(cart[i].bookId)
             });
