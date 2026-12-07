@@ -47,9 +47,24 @@ async function search() {
         window.location.href = redirect;
     }
 }
-// UNFINISHED
+
 async function addBookToCart(id) {
-    console.log(id);
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/addToCart', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token,
+            bookId: id
+        }), 
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status == 200){
+        alert("Book added to cart.");
+    } else if (res.status == 401) {
+        window.location.href = '/login';
+    } else {
+        alert("Failed to add book to cart.");
+    }
 }
 
 // Page load functions
