@@ -239,7 +239,7 @@ async function onLoadOrders() {
                 "Date Received: " + order.dateReceived + "\n";
         }
         for (let j = 0; j < order.items.length; j++) {
-            let boook = order.items[j];
+            let book = order.items[j];
             newOrder.textContent += 
                 "Title: " + book.title + "\n" + 
                 "Author: " + book.author + "\n" + 
