@@ -321,7 +321,7 @@ app.post('/checkout', express.json(), async (req, res) => {
         let address = req.body.address;
         if (typeof recipient != "string" ||
             typeof address != "string" ||
-            recipient == "" || address == "") {
+            recipient.trim() == "" || address.trim() == "") {
             res.status(400).send("failed");
             return;
         }
@@ -355,6 +355,13 @@ app.post('/checkout', express.json(), async (req, res) => {
             });
             if  (book == null || typeof book.price != "number" ||
                 book.price < 0 || book.price - book.price != 0) {
+                await client.close();
+                res.status(400).send("failed");
+                return;
+            }
+            if (typeof cart[i].quantity != "number" ||
+                cart[i].quantity < 1 ||
+                cart[i].quantity % 1 != 0) {
                 await client.close();
                 res.status(400).send("failed");
                 return;
