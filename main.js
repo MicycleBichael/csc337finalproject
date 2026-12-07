@@ -39,6 +39,7 @@ app.get('/home', (req, res) => res.sendFile(path.join(public_html, 'home.html'))
 app.get('/account', (req, res) => res.sendFile(path.join(public_html, 'account.html')));
 app.get('/search', (req, res) => res.sendFile(path.join(public_html, 'search.html')));
 app.get('/login', (req, res) => res.sendFile(path.join(public_html, 'login.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(public_html, 'admin.html')));
 
 // Get Requests - Other Files
 app.get('/source.js', (req, res) => res.sendFile(path.join(public_html, 'source.js')))
@@ -169,7 +170,7 @@ app.post('/addToCart', express.json(), async (req, res) => {
         let session = sessions.get(req.body.token);
         let username = session.username;
         let bookId = req.body.bookId;
-        if (typeof bookId != "string"" ||
+        if (typeof bookId != "string" ||
             !ObjectId.isValid(bookId)){
             res.status(400).send("failed");
             return;
