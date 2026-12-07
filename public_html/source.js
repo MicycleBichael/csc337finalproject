@@ -183,7 +183,7 @@ async function onLoadCart() {
         let increase = document.createElement('button');
         increase.innerText = "+";
         increase.setAttribute("onclick",
-                              `updateCartQuantity("${book.bookId}", ${book.quanitity + 1})`);
+                              `updateCartQuantity("${book.bookId}", ${book.quantity + 1})`);
         newBook.appendChild(increase);
         let decrease = document.createElement('button');
         decrease.innerText = "-";
