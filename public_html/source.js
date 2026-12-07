@@ -221,6 +221,8 @@ async function removeFromCart(bookId) {
 }
 async function updateCartQuantity(bookId, quantity) {
     let token = localStorage.getItem('glopsiteToken');
+    console.log(quantity);
+    console.log(typeof quantity);
     let res = await fetch('/updateCartQuantity', {
         method: 'POST',
         body: JSON.stringify({
