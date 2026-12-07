@@ -3,7 +3,7 @@ const crypto = require('crypto')
 const express = require('express')
 const path = require('path')
 const app = express()
-const {MongoClient} = require('mongodb')
+const {MongoClient, ObjectId} = require('mongodb')
 
 const public_html = path.join(__dirname, 'public_html')
 
@@ -222,6 +222,14 @@ app.post('/checkout', express.json(), async (req, res) => {
     if (req.body && req.body.token && sessions.has(req.body.token)) {
         let session = sessions.get(req.body.token);
         let username = session.username;
+        let recipient = req.body.recipient;
+        let address = req.body.address;
+        if (typeof recipient != "string" ||
+            typeof address != "string" ||
+            recipient == "" || address == "") {
+            res.status(400).send("failed");
+            return;
+        }
         let client = new MongoClient('mongodb://localhost:27017');
         await client.connect();
         let db = client.db('glopsite');
@@ -243,7 +251,7 @@ app.post('/checkout', express.json(), async (req, res) => {
         
         for ( let i = 0; i < cart.length; i++) {
             let book = await books.findOne({
-                bookId: cart[i].bookId
+               _id: new ObjectId(cart[i].bookId)
             });
             if  (book == null || typeof book.price != "number" ||
                 book.price < 0 || book.price - book.price != 0) {
@@ -255,12 +263,18 @@ app.post('/checkout', express.json(), async (req, res) => {
 
             items.push({
                 bookId: cart[i].bookId,
+                title: book.title,
+                author: book.author,
                 quantity: cart[i].quantity,
                 price: book.price
             });
         }
         await orders.insertOne({
             username: username,
+            recipient: recipient,
+            address: address,
+            dateOrdered: new Date(),
+            dateReceived: null,
             items: items,
             total: total
         });
