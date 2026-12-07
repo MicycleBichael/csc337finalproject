@@ -22,6 +22,19 @@ async function loginSubmit() {
     }
 }
 
+async function logout(){
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch ('/logout', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    localStorage.removeItem('glopsiteToken');
+    window.location.href = '/login';
+}
+
 async function search() {
     let search = document.getElementById("searchBar").value;
     let redirect = `search?`;
@@ -129,4 +142,54 @@ async function onLoadAdmin(){
     }
     let orders = await res.json();
     console.log(orders);
+    let ordersDiv = document.getElementById('ordersDiv');
+    ordersDiv.innerHTML = "";
+    for (let i = 0; i < orders.length; i++){
+        let order = orders[i];
+        let newOrder = document.createElement('div');
+        newOrder.setAttribute("class", "orderTile");
+        newOrder.style.whiteSpace = "pre-line";
+        newOrder.textContent = 
+            "Recipient: " + order.recipient + "\n" +
+            "Address: " + order.address + "\n" +
+            "Date Ordered: " + order.dateOrdered + "\n";
+        if (order.dateReceived == null) {
+            newOrder.textContent += "Date Received: Pending\n";
+        } else {
+            newOrder.textContent +=
+                "Date Received: " + order.dateReceived + "\n";
+        }
+        for (let j = 0; j < order.items.length; j++) {
+            let book = order.items[j];
+            newOrder.textContent +=
+                "Title: " + book.title + "\n" +
+                "Author: " + book.author + "\n" +
+                "Quantity: " + book.quantity + "\n";
+        }
+        newOrder.textContent += "Total: $" + order.total + "\n";
+        if (order.dateReceived == null){
+            let button = document.createElement('button');
+            button.innerText = "Mark as Received";
+            button.setAttribute("onclick",
+                                `markOrderReceived("${order._id}")`);
+            newOrder.appendChild(button);
+        }
+        ordersDiv.appendChild(newOrder);
+    }
+}
+async function markOrderReceived(orderId) {
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/markOrderReceived', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token,
+            orderId: orderId
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status == 200) {
+        onLoadAdmin();
+    } else {
+        alert("Failed to update order.");
+    }
 }
