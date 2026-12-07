@@ -254,7 +254,7 @@ async function checkout() {
             address: address
         }),
         headers: {'Content-Type': 'application/json'}
-    }):
+    });
     if (res.status == 200){
         alert("Order placed successfully.");
         onLoadCart();
