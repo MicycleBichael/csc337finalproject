@@ -50,6 +50,7 @@ async function main() {
                     $set: {'price': currBook['price']}
                });
             }
+        }
             
         console.log("Seed books loaded.");
     } catch (e) {
