@@ -114,3 +114,19 @@ async function onLoadSearch() {
         }
     }
 }
+async function onLoadAdmin(){
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/getAllOrders', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status != 200){
+        window.location.href = '/home';
+        return;
+    }
+    let orders = await res.json();
+    console.log(orders);
+}
