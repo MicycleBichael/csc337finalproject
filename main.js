@@ -139,15 +139,24 @@ app.post('/removeFromCart', express.json(), async (req, res) => {
         let session = sessions.get(req.body.token);
         let username = session.username;
         let bookId = req.body.bookId;
+        if (typeof bookId != "string" ||
+            !ObjectId.isValid(bookId)){
+            res.status(400).send("failed");
+            return;
+        }
         let client = new MongoClient('mongodb://localhost:27017');
         await client.connect();
         let db = client.db('glopsite');
         let coll = db.collection('carts');
-        await coll.deleteOne({
+        let result = await coll.deleteOne({
             username: username, 
             bookId: bookId
         });
         await client.close();
+        if (result.deletedCount == 0) {
+            res.status(404).send("failed");
+            return;
+        }
         res.send("success");
     } else {
         res.status(401).send("failed");
