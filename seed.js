@@ -40,12 +40,17 @@ async function main() {
                     'title': currBook['title'],
                     'author': currBook['author'],
                     'genre': currBook['genre'],
-                    'cover': currBook['cover']
+                    'cover': currBook['cover'],
+                    'price': currBook['price']
                 });
             } else {
-                console.log(`Book \"${currBook['title']}\" by ${currBook['author']} already exists!`);
+                await  books.updateOne({
+                    '_id': extant['_id']
+                }, {
+                    $set: {'price': currBook['price']}
+               });
             }
-        }
+            
         console.log("Seed books loaded.");
     } catch (e) {
         console.error(e);
