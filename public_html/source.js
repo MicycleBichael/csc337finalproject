@@ -143,6 +143,27 @@ async function onLoadSearch() {
         }
     }
 }
+
+async function onLoadCart() {
+    let token = localStorage.getItem('glopsiteToken');
+    let res = await fetch('/getCart', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token
+        }),
+        headers: {'Content-Type': 'application/json'}
+    });
+    if (res.status == 401) {
+        window.location.href = '/login';
+        return;
+    }
+    if (res.status != 200) {
+        alert("Failed to load cart.");
+        return;
+    }
+    let cart = await res.json();
+    console.log(cart);
+}
 async function onLoadAdmin(){
     let token = localStorage.getItem('glopsiteToken');
     let res = await fetch('/getAllOrders', {
