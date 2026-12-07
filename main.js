@@ -83,9 +83,8 @@ app.post('/getBooks', express.json(), async (req, res) => {
             {'title': searchQuery},
             {'author': searchQuery}
         ];
-        if(req.body.genre != 'undefined') {
-            for(let i = 0; i < filter['$or'].length; i++) {
-                filter['$or'].genre = req.body.genre;
+        if(req.body.genre != undefined) {
+            filter.genre = req.body.genre;
             }
         }
     }
@@ -196,6 +195,15 @@ app.post('/addToCart', express.json(), async (req, res) => {
         await client.connect();
         let db = client.db('glopsite');
         let coll = db.collection('carts');
+        let books = db.collection('books');
+        let book = await books.findOne({
+            _id: new ObjectId(bookId)
+        });
+        if (book == null) {
+            await client.close();
+            res.status(404).send("failed");
+            return;
+        }
         let result = await coll.findOne({
             username: username,
             bookId: bookId
