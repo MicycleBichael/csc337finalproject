@@ -238,6 +238,31 @@ async function updateCartQuantity(bookId, quantity) {
         alert("Failed to update quantity.");
     }
 }
+async function checkout() {
+    let token = localStorage.getItem('glopsiteToken');
+    let recipient = document.getElementById('recipient').value;
+    let address = document.getElementById('address').value;
+    if (recipient == "" || address == "") {
+        alert("Please enter a recipient and address.");
+        return;
+    }
+    let res = await fetch('/checkout', {
+        method: 'POST',
+        body: JSON.stringify({
+            token: token,
+            recipient: recipient,
+            address: address
+        }),
+        headers: {'Content-Type': 'application/json'}
+    }):
+    if (res.status == 200){
+        alert("Order placed successfully.");
+        onLoadCart();
+    } else {
+        alert("Failed to placed order.");
+    }
+}
+    
 async function onLoadAdmin(){
     let token = localStorage.getItem('glopsiteToken');
     let res = await fetch('/getAllOrders', {
