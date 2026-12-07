@@ -40,6 +40,7 @@ app.get('/account', (req, res) => res.sendFile(path.join(public_html, 'account.h
 app.get('/search', (req, res) => res.sendFile(path.join(public_html, 'search.html')));
 app.get('/login', (req, res) => res.sendFile(path.join(public_html, 'login.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(public_html, 'admin.html')));
+app.get('/cart', (req, res) => res.sendFile(path.join(public_html, 'cart.html')));
 
 // Get Requests - Other Files
 app.get('/source.js', (req, res) => res.sendFile(path.join(public_html, 'source.js')))
