@@ -90,9 +90,25 @@ app.post('/getBooks', express.json(), async (req, res) => {
         
     let page = 0;
     let resultCount = 15;
-    if(req.body.page != undefined) {
-        page = parseInt(req.body.page);
-    }
+    if (req.body.page !== undefined) {
+        if (typeof req.body.page != "number" &&
+            typeof req.body.page != "string"){
+            res.status(400).send("failed");
+            return;
+        }
+        if (typeof req.body.page == "string" &&
+            req.body.page.trim() == "") {
+            res.status(400).send("failed");
+            return;
+        }
+        page = Number(req.body.page);
+    
+       if(page < 0 || page % 1 != 0) {
+            res.status(400).send("failed");
+            return;
+       }
+   }
+    
     let client = new MongoClient('mongodb://localhost:27017');
     await client.connect();
     let db = client.db('glopsite');
