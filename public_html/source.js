@@ -63,6 +63,9 @@ async function onLoadHome() {
         let nameTest = document.getElementById('nameTest');
         nameTest.innerText = json['username'];
     }
+    if (json.role == "admin") {
+        document.getElementById('adminTab').style.display = "inline";
+    }
 }
 
 async function onLoadLogin() {
