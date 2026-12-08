@@ -11,6 +11,26 @@
             "username": "xaviar",
             "password": "riviere09",
             "role": "customer"
+        },
+        {
+            "username": "gusfring",
+            "password": "pollos",
+            "role": "admin"
+        },
+        {
+            "username": "skylar",
+            "password": "skylarwhiteyo",
+            "role": "customer"
+        },
+        {
+            "username": "tuco",
+            "password": "insanity",
+            "role": "customer"
+        },
+        {
+            "username": "lydia",
+            "password": "shakyhands",
+            "role": "customer"
         }
     ],
     "books": [
@@ -69,6 +89,139 @@
             "genre": "Fantasy",
             "cover": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Lightning_Thief_cover.jpg",
             "price": 8.99
+        },
+        {
+            "title": "The Way of Kings",
+            "author": "Brandon Sanderson",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780765326355-L.jpg",
+            "price": 12.99
+        },
+        {
+            "title": "Words of Radiance",
+            "author": "Brandon Sanderson",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780765326362-L.jpg",
+            "price": 13.99
+        },
+        {
+            "title": "Elantris",
+            "author": "Brandon Sanderson",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780765350374-L.jpg",
+            "price": 9.99
+        },
+        {
+            "title": "Warbreaker",
+            "author": "Brandon Sanderson",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780765360038-L.jpg",
+            "price": 9.99
+        },
+        {
+            "title": "The Hobbit",
+            "author": "J.R.R. Tolkien",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+            "price": 11.99
+        },
+        {
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "Science Fiction",
+            "cover": "images/DuneBook.webp",
+            "price": 10.99
+        },
+        {
+            "title": "The Name of the Wind",
+            "author": "Patrick Rothfuss",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780756404079-L.jpg",
+            "price": 11.49
+        },
+        {
+            "title": "A Game of Thrones",
+            "author": "George R.R. Martin",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780553103540-L.jpg",
+            "price": 12.49
+        },
+        {
+            "title": "The Hunger Games",
+            "author": "Suzanne Collins",
+            "genre": "Dystopian",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg",
+            "price": 9.99
+        },
+        {
+            "title": "1984",
+            "author": "George Orwell",
+            "genre": "Dystopian",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+            "price": 8.49
+        },
+        {
+            "title": "The Martian",
+            "author": "Andy Weir",
+            "genre": "Science Fiction",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780553418026-L.jpg",
+            "price": 10.99
+        },
+        {
+            "title": "Project Hail Mary",
+            "author": "Andy Weir",
+            "genre": "Science Fiction",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
+            "price": 14.99
+        },
+        {
+            "title": "Ender's Game",
+            "author": "Orson Scott Card",
+            "genre": "Science Fiction",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780812550702-L.jpg",
+            "price": 9.49
+        },
+        {
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "Science Fiction",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780441569595-L.jpg",
+            "price": 9.99
+        },
+        {
+            "title": "Good Omens",
+            "author": "Neil Gaiman & Terry Pratchett",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780060853983-L.jpg",
+            "price": 10.49
+        },
+        {
+            "title": "The Fellowship of the Ring",
+            "author": "J.R.R. Tolkien",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780547928210-L.jpg",
+            "price": 11.99
+        },
+        {
+            "title": "Fahrenheit 451",
+            "author": "Ray Bradbury",
+            "genre": "Dystopian",
+            "cover": "https://covers.openlibrary.org/b/isbn/9781451673319-L.jpg",
+            "price": 8.99
+        },
+        {
+            "title": "The Fifth Season",
+            "author": "N.K. Jemisin",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9780316229296-L.jpg",
+            "price": 11.99
+        },
+        {
+            "title": "Piranesi",
+            "author": "Susanna Clarke",
+            "genre": "Fantasy",
+            "cover": "https://covers.openlibrary.org/b/isbn/9781635575637-L.jpg",
+            "price": 12.99
         }
     ]
 }
