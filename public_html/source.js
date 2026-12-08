@@ -1,19 +1,27 @@
 /*
     This file contains JavaScript logic used clientside by pages.
 */
+
+const {MongoClient } = require('mongodb');
+const fs = require('fs');
+
+
+
 async function loginSubmit() {
+
     let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
     let body = {
         'username': username,
         'password': password
     };
-    let res = await fetch('lgnaction', {
+    let res = await fetch('/lgnaction', {
         'method': 'POST',
         'body': JSON.stringify(body),
         'headers': {'Content-Type': 'application/json'}
     });
     let text = await res.text();
+    console.log(`this is our text '${text}'`);
     if(text == "") {
         document.getElementById('loginFail').style.display = "block";
     } else {
@@ -80,7 +88,7 @@ async function onLoadHome() {
     if(token != null) {
         body = {'token': token}
     }
-    let res = await fetch('getLoggedUser', {
+    let res = await fetch('/getLoggedUser', {
         'method': 'POST',
         'body': JSON.stringify(body),
         'headers': {'Content-Type': 'application/json'}
@@ -120,7 +128,7 @@ async function onLoadSearch() {
         searchObj[key] = value;
     });
     console.log(searchObj);
-    let res = await fetch('getBooks', {
+    let res = await fetch('/getBooks', {
         'method': 'POST',
         'body': JSON.stringify(searchObj),
         'headers': {'Content-Type': 'application/json'}
@@ -376,5 +384,26 @@ async function markOrderReceived(orderId) {
         onLoadAdmin();
     } else {
         alert("Failed to update order.");
+    }
+}
+async function tabClicked(tab){
+    switch (tab){
+        // case "colateral":
+        //     window.location.href = '/home'
+        //     break;
+        case "home":
+            window.location.href = '/home'
+            break;
+        case "login":
+            window.location.href = '/login'
+            break;
+        case "search":
+            window.location.href = '/search'
+            break;
+        case "cart":
+            window.location.href = '/cart'
+            break;
+        
+
     }
 }

@@ -1,83 +1,29 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <style>
-            body{
-                background-color:bisque
-            }
-            .pageLinks {
-                background-color: darkslateblue;
-                width:250px;
-                font-size:50px;
-                /* padding:40px; */
-                text-align:center;
-                color: white;
-                border: 10px solid black;
-                border-radius: 20px;
-                margin-left: 150px;
-                display: inline-block;
-            
-
-            }
-            .pageLinks:hover {
-                background-color: white;
-                color: black;
-            }
-            h2 {
-                background-color: white;
-                width:250px;
-                font-size:25px;
-                text-align:left;
-                border: 5px solid black;
-                border-radius: 5px;
-                margin-left: 150px;
-                padding-left:20px;
-            }
-            p {
-                background-color: white;
-                width:250px;
-                font-size:30px;
-                border: 5px solid black;
-                float:right;
-                margin-top: 70px;
-                margin-right: 400px;
-                padding:40px;
-            }
-            .staffPhoto {
-                margin-left:200px;
-                border: 5px solid black;
-
-            }
-            .currentPage{
-                background-color: darkslateblue;
-                width:250px;
-                font-size:50px;
-                /* padding:40px; */
-                text-align:center;
-                color: white;
-                border: 10px solid white;               
-                border-radius: 20px;
-                margin-left: 150px;
-                display: inline-block;
-            }
-        </style>
+        <link  rel="stylesheet"
+            href="style.css"
+            type="text/css">
         <script src="source.js"></script>
     </head>
     <body onload="onLoadCart(); onLoadOrders()">
-        <h1 class = "pageLinks" id = "about">About Us</h1>
-        <h1 class = "pageLinks" id = "store">Store</h1>
-        <h1 class = "currentPage" id = "cart">Cart</h1>
-        <h1 class = "pageLinks" id = "contact">Contact</h1>
+      
 
-        <br><br><br><br>
-
+    <div id = "tab">
+            <h3 id = "tabElement"> Colateral Media </h3>
+            <h3 id = "tabElement" onclick = "tabClicked('home')">Home</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('login')">Login</h3>
+            <h3 id = "tabElement"  onclick = "tabClicked('search')">Search</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('cart')"> Cart </h3>
+      
+        </div>
         
-        <h2>Shopping Cart</h2>
-        <div id="cartItems"></div>
-        <h3 id="cartTotal"></h3>
-        <h2>Checkout</h2>
-        <label for="recipient">Recipient:</label>
-        <input type="text" id="recipient">
+        <h2>Cart</h2>
+        <div id="cartItems" class = "cartItems"></div>
+            <h3 id="cartTotal"></h3>
+            <h2>Checkout</h2>
+            <label for="recipient">Recipient:</label>
+            <input type="text" id="recipient">
 
         <br><br>
 

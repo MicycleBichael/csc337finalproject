@@ -7,12 +7,18 @@
         <script src="source.js"></script>
     </head>
     <body onload="onLoadHome()">
+        <div id = "tab">
+            <h3 id = "tabElement"> Colateral Media </h3>
+            <h3 id = "tabElement" onclick = "tabClicked('home')">Home</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('login')">Login</h3>
+            <h3 id = "tabElement"  onclick = "tabClicked('search')">Search</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('cart')"> Cart </h3>
+      
+        </div>
+
         <h1>HOME PAGE</h1>
-        This is a placeholder.<br>
         <nav>
-            <a href="home">home</a> 
-            <a href="login">login</a> 
-            <a href="search">search</a>
+            <h2>Hello</h2>
             <a href="admin" id="adminTab" style="display: none;"> admin orders</a>
             <button id="logoutButton" onclick="logout()"
                 style="display: none;">Logout</button>

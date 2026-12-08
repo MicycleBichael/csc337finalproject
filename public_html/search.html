@@ -7,17 +7,25 @@
         <script src="source.js"></script>
     </head>
     <body onload="onLoadSearch()">
-        <h1>SEARCH PAGE</h1>
-        This is a placeholder.<br>
-        <nav>
-            <a href="home">home</a> 
-            <a href="login">login</a> 
-            <a href="search">search</a>
-        </nav>
-        Search Filters (do later) 
-        <input type="text" placeholder="search something idk" id="searchBar">
-        <input type="button" value=Search onclick="search()">
-        <div id="resultsDiv">
+        <div id = "tab">
+            <h3 id = "tabElement"> Colateral Media </h3>
+            <h3 id = "tabElement" onclick = "tabClicked('home')">Home</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('login')">Login</h3>
+            <h3 id = "tabElement"  onclick = "tabClicked('search')">Search</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('cart')"> Cart </h3>
+      
+        </div>
+
+        <div class = "searchPage">
+            <h1 class = "titleSearch">Title Search</h1>
+            <input type="text" placeholder="search something idk" id="searchBar">
+            <input type="button" value=Search onclick="search()">
+        </div>
+
+        <div id="resultsDiv" class = "catalog"></div>
+        
+    
+        
 
         </div>
     </body>
