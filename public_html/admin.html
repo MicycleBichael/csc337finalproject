@@ -5,13 +5,19 @@
     <script src="source.js"></script>
     <title>Admin Orders</title>
   </head>
+  <div id = "tab">
+            <h3 id = "tabElement"> Colateral Media </h3>
+            <h3 id = "tabElement" onclick = "tabClicked('home')">Home</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('login')">Login</h3>
+            <h3 id = "tabElement"  onclick = "tabClicked('search')">Search</h3>
+            <h3 id = "tabElement" onclick = "tabClicked('cart')"> Cart </h3>
+            <h3 id = "tabElementAdmin" onclick = "tabClicked('admin')"> Admin Order </h3>
+      
+        </div>
   <body onload="onLoadAdmin()">
     <h1>ADMIN ORDERS</h1>
     <nav>
-      <a href="home">home</a>
-      <a href="search">search</a>
-      <a href="admin">admin orders</a>
-    </nav>
-    <div id="ordersDiv"></div>
+      
+    <div id="ordersDiv" class = "ordersDiv"></div>
   </body>
 </html>

@@ -2,8 +2,7 @@
     This file contains JavaScript logic used clientside by pages.
 */
 
-const {MongoClient } = require('mongodb');
-const fs = require('fs');
+
 
 
 
@@ -97,11 +96,11 @@ async function onLoadHome() {
     console.log(json);
     if(json.username) {
         let nameTest = document.getElementById('nameTest');
-        nameTest.innerText = json['username'];
+        nameTest.innerText = `Hello ${json['username']}! You had succesfuly logged in.`;
         document.getElementById('logoutButton').style.display = "inline";
     }
     if (json.role == "admin") {
-        document.getElementById('adminTab').style.display = "inline";
+        document.getElementById('tabElementAdmin').style.display = "inline";
     }
 }
 
@@ -403,6 +402,9 @@ async function tabClicked(tab){
         case "cart":
             window.location.href = '/cart'
             break;
+        case "admin":
+            console.log('admin seen')
+            window.location.href = '/admin'
         
 
     }
