@@ -7,8 +7,9 @@
         <script src="source.js"></script>
     </head>
     <body onload="onLoadSearch()">
+        <
         <div id = "tab">
-            <h3 id = "tabElement"> Colateral Media </h3>
+            <h3 id = "pageTitle"> Glopsite </h3>
             <h3 id = "tabElement" onclick = "tabClicked('home')">Home</h3>
             <h3 id = "tabElement" onclick = "tabClicked('login')">Login</h3>
             <h3 id = "tabElement"  onclick = "tabClicked('search')">Search</h3>
@@ -18,16 +19,12 @@
         </div>
 
         <div class = "searchPage">
-            <h1 class = "titleSearch">Title Search</h1>
-            <input type="text" placeholder="search something idk" id="searchBar">
-            <input type="button" value=Search onclick="search()">
+            <h1 class = "titleSearch">Search</h1>
+            <input type="text" placeholder="Type a title or author..." id="searchBar">
+            <input type="button" value=🔎 id="searchButton" onclick="search()">
         </div>
 
         <div id="resultsDiv" class = "catalog"></div>
-        
-    
-        
-
         </div>
     </body>
 </html>

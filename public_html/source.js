@@ -2,10 +2,6 @@
     This file contains JavaScript logic used clientside by pages.
 */
 
-
-
-
-
 async function loginSubmit() {
 
     let username = document.getElementById("username").value;
@@ -77,7 +73,20 @@ async function addBookToCart(id) {
 // Page load functions
 // This function contains logic common to loading all pages.
 async function onLoad() {
-
+    let token = window.localStorage.getItem('glopsiteToken');
+    let body = {};
+    if(token != null) {
+        body = {'token': token}
+    }
+    let res = await fetch('/getLoggedUser', {
+        'method': 'POST',
+        'body': JSON.stringify(body),
+        'headers': {'Content-Type': 'application/json'}
+    });
+    let json = await res.json();
+    if (json.role == "admin") {
+        document.getElementById('tabElementAdmin').style.display = "inline";
+    }
 }
 
 async function onLoadHome() {
@@ -93,7 +102,6 @@ async function onLoadHome() {
         'headers': {'Content-Type': 'application/json'}
     });
     let json = await res.json();
-    console.log(json);
     if(json.username) {
         let nameTest = document.getElementById('nameTest');
         nameTest.innerText = `Hello ${json['username']}! You had succesfuly logged in.`;
@@ -106,6 +114,12 @@ async function onLoadHome() {
 
 async function onLoadLogin() {
     onLoad();
+    let password = document.getElementById("password");
+    password.addEventListener("keypress", (event) => {
+        if(event.key == "Enter") {
+            loginSubmit();
+        }
+    });
 }
 
 async function onLoadSearch() {
@@ -152,6 +166,7 @@ async function onLoadSearch() {
 }
 
 async function onLoadCart() {
+    onLoad();
     let token = localStorage.getItem('glopsiteToken');
     let res = await fetch('/getCart', {
         method: 'POST',
@@ -319,6 +334,7 @@ async function checkout() {
 }
     
 async function onLoadAdmin(){
+    onLoad();
     let token = localStorage.getItem('glopsiteToken');
     let res = await fetch('/getAllOrders', {
         method: 'POST',
